@@ -171,14 +171,3 @@ L'application reste servie en HTTP sur le port 8080 (contrôles du pipeline). Po
 
 Le job vérifie depuis le runner que `https://…/version` répond avec un certificat valide.
 Prérequis : ports 80 et 443 ouverts dans le groupe de sécurité de la VM. Adresse : https://16.192.44.255/
-
-## Parcours à savoir expliquer
-1. **Commit** sur une branche → **PR** : la CI teste le code et vérifie que l'image démarre ; rien n'est publié.
-2. **Fusion** sur `main` (autorisée seulement si les contrôles sont verts) : la CI rejoue les contrôles sur le commit fusionné.
-3. **Image** construite une seule fois, testée, poussée sur GHCR ; son **digest** identifie son contenu exact.
-4. **Déploiement** : la VM récupère ce digest — le code n'est jamais reconstruit sur la VM.
-5. **Contrôle** : `/health` puis `/version` = commit attendu, sinon retour au digest précédent et job rouge.
-
-GitHub conserve le code · GHCR conserve les images · la VM exécute l'application · le runner exécute les jobs.
-
-Version détaillée avec schémas, rôle de chaque fichier et questions probables : [`docs/ORAL_PARCOURS.md`](docs/ORAL_PARCOURS.md).
